@@ -34,4 +34,5 @@ Based on the supplied portfolio brief and CV. Reflection text is an editorial dr
 Do not edit files in public/ directly: they are generated.
 
 Deployment project name: eduardo-richie-portfolio.
-Initial deployment currently awaiting Vercel email verification. GitHub publication currently awaiting sign-in.
+Production site: https://eduardo-richie-portfolio.vercel.app/
+Initial deployment is live and the homepage and Nomi case study were verified on Vercel. GitHub publication and automatic deployment from Git remain pending GitHub sign-in.
