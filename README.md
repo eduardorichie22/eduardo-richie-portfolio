@@ -35,4 +35,5 @@ Do not edit files in public/ directly: they are generated.
 
 Deployment project name: eduardo-richie-portfolio.
 Production site: https://eduardo-richie-portfolio.vercel.app/
-Initial deployment is live and the homepage and Nomi case study were verified on Vercel. GitHub publication and automatic deployment from Git remain pending GitHub sign-in.
+GitHub repository: https://github.com/eduardorichie22/eduardo-richie-portfolio
+The repository is connected to Vercel. Push changes to main to deploy the generated public/ directory.
