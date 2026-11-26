@@ -1,0 +1,1 @@
+{"version":"2.0.0","tasks":[{"label":"Regenerate portfolio pages","type":"shell","command":"python3","args":["build.py"],"problemMatcher":[],"group":{"kind":"build","isDefault":true}},{"label":"Preview portfolio","type":"shell","command":"python3","args":["-m","http.server","4173","--bind","127.0.0.1"],"problemMatcher":[]}]}
