@@ -26,13 +26,16 @@
   const paint = () => {
     scheduled = false;
     const viewport = innerHeight;
+    const mobile = innerWidth <= 650;
+    const revealSpan = mobile ? .16 : .32;
+    const rise = mobile ? 18 : 36;
     const positions = items.map(layoutTop);
     items.forEach((item, index) => {
       const top = positions[index] - scrollY;
-      const raw = Math.max(0, Math.min(1, (viewport * .96 - top) / (viewport * .32)));
+      const raw = Math.max(0, Math.min(1, (viewport * .96 - top) / (viewport * revealSpan)));
       const progress = reducedMotion.matches || item.contains(document.activeElement) ? 1 : raw * raw * (3 - 2 * raw);
       item.style.setProperty('--scroll-reveal', String(progress));
-      item.style.setProperty('--scroll-rise', `${(1 - progress) * 36}px`);
+      item.style.setProperty('--scroll-rise', `${(1 - progress) * rise}px`);
       item.classList.toggle('is-revealed', progress >= .999);
     });
     if (hero && title) {
