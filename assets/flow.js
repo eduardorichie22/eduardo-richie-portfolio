@@ -1,5 +1,5 @@
 (() => {
-  if (!document.body.classList.contains('home-page')) return;
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...document.querySelectorAll('[data-reveal]')];
   const reveal = element => element.classList.add('is-revealed');
@@ -43,12 +43,39 @@
   });
   const title = document.querySelector('.landing-title');
   const hero = document.querySelector('.hero');
+  const covers = [...document.querySelectorAll('.project-cover')];
+  const sections = [...document.querySelectorAll('.case-section[id]')];
+  const sectionLinks = [...document.querySelectorAll('.case-layout aside a')];
+  const progressBar = sections.length ? document.createElement('div') : null;
+  if (progressBar) {
+    progressBar.className = 'reading-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.append(progressBar);
+  }
   let scheduled = false;
   const paint = () => {
     scheduled = false;
-    const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
-    title.style.setProperty('--landing-shift', reducedMotion.matches ? '0px' : `${progress * 60}px`);
-    title.style.setProperty('--landing-opacity', reducedMotion.matches ? '1' : String(1 - progress * .8));
+    if (hero && title) {
+      const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
+      title.style.setProperty('--landing-shift', reducedMotion.matches ? '0px' : `${progress * 60}px`);
+      title.style.setProperty('--landing-opacity', reducedMotion.matches ? '1' : String(1 - progress * .8));
+    }
+    covers.forEach(cover => {
+      const rect = cover.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) return;
+      const travel = (innerHeight / 2 - rect.top - rect.height / 2) / innerHeight;
+      cover.style.setProperty('--cover-drift', reducedMotion.matches ? '0px' : `${Math.max(-12, Math.min(12, travel * 24))}px`);
+    });
+    if (progressBar) {
+      const length = document.documentElement.scrollHeight - innerHeight;
+      progressBar.style.transform = `scaleX(${length > 0 ? Math.min(1, Math.max(0, scrollY / length)) : 1})`;
+      let current = null;
+      sections.forEach(section => { if (section.getBoundingClientRect().top < innerHeight * .4) current = section.id; });
+      sectionLinks.forEach(link => {
+        if (link.hash === `#${current}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
   };
   const update = () => { if (!scheduled) { scheduled = true; requestAnimationFrame(paint); } };
   window.addEventListener('scroll', update, { passive: true });
