@@ -32,6 +32,25 @@
     requestAnimationFrame(() => panel.classList.add('is-changing'));
     document.getElementById('world-announcement').textContent = `${project.name} selected. Project summary updated below the map.`;
   }));
+  const motion = atlas.querySelector('.world-motion');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let motionPaused = false;
+  let inView = false;
+  const syncMotion = () => {
+    atlas.classList.toggle('motion-running', !motionPaused && !preference.matches && inView && !document.hidden);
+    motion.hidden = preference.matches;
+    motion.setAttribute('aria-pressed', String(motionPaused));
+    motion.textContent = motionPaused ? 'Resume motion' : 'Pause motion';
+  };
+  motion.addEventListener('click', () => { motionPaused = !motionPaused; syncMotion(); });
+  preference.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncMotion);
+  const observer = new IntersectionObserver(entries => {
+    inView = entries[0].isIntersecting;
+    syncMotion();
+  }, { threshold: 0 });
+  observer.observe(atlas.querySelector('.world-map'));
+  syncMotion();
   const time = atlas.querySelector('.world-time');
   time.hidden = false;
   time.addEventListener('click', () => {
