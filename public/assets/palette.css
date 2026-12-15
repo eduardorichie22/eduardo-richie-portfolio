@@ -1,0 +1,38 @@
+/* Blush, dusty rose, and deep plum. Product artwork keeps its original colors. */
+:root{--paper:#fff8fa;--ink:#402b39;--muted:#705663;--line:#e5ccd6;--blue:#8a3e61;--soft:#f7e6ed}
+.home-page .hero{background:#f3d5e2;color:var(--ink)}
+.home-page .site-header{background:transparent;color:var(--ink)}
+.home-page .site-header a:hover{color:#8a3e61}
+.landing-kicker,.landing-role,.landing-bottom,.scroll-invitation{color:#654353}
+.landing-role>span{color:#8a5d72}
+.hero h1>span,.hello-content h2 em,.about em,.accent-dot{color:#994c70}
+.scroll-invitation:hover{color:#8a3e61}
+.scroll-line{background:linear-gradient(to bottom,#994c7000,#994c70)}
+.scroll-line:after{background:#994c70}
+.landing-contours span,.landing-contours span:nth-child(3){border-color:#994c701c}
+.home-page .hello-section:before{background:linear-gradient(#f3d5e280,transparent)}
+.chapter-label>span{color:#8a3e61;border-color:#d7acbf}
+.hello-description,.hello-bridge{color:var(--muted)}
+.hello-bridge strong{color:var(--ink)}
+.project,.project.featured,.project:first-child{background:#f5e0e8}
+.project-game{background:#eee3f0!important}.project-nomi{background:#f7e4ed!important}
+.cover-paw{background:#e8c7d5}.cover-game{background:#6b4c65}.cover-nomi{background:#e7cde3}
+.button{background:#72405a;color:#fff8fa}.button:hover{background:#593047;color:#fff8fa}
+a:focus-visible,button:focus-visible,.world-time:focus-visible,.world-motion:focus-visible,.world-island:focus-visible{outline-color:#8a3e61}
+.world-map{background:#efd4e2;color:#573b4d}
+.world-detail{background:#f8e8ef;border-color:#dfbdce}
+.world-detail .world-status{color:var(--muted)}
+.world-detail-facts{border-color:#dfbdce}
+.world-time,.world-motion{border-color:#bc8da3;color:var(--ink)}
+.world-time:hover,.world-motion:hover{background:#f2d9e5}
+.island-label{background:#fff7fa;color:#573b4d;box-shadow:0 4px 0 #75486018}
+.world-island[aria-pressed=true] .island-label{background:#e9bdd0;border-color:#89536f}
+.world-island[aria-pressed=true] .island-scene{filter:drop-shadow(0 12px 8px #75486022)}
+.worlds.is-night .world-map{background:#463047;color:#f6e1ec}
+.worlds.is-night .world-island[aria-pressed=true] .island-label{border-color:#e9b4cc}
+.case-layout aside a[aria-current=location]{color:#593047;background:#f2dce6;border-color:#994c70}
+.detail-page .case-section>.eyebrow:before,.reading-progress{background:#994c70}
+footer{background:#efd3e0;color:var(--ink)}
+footer .eyebrow,footer .footer-bottom{color:#654353}
+footer a:hover{color:#8a3e61}.footer-bottom{border-color:#cda5b8}
+@media print{.home-page .hero,footer{background:white;color:black}}
