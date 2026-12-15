@@ -2,51 +2,15 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...document.querySelectorAll('[data-reveal]')];
-  // Sequence related content instead of revealing a whole chapter at once.
-  document.querySelectorAll('.hello-content, .worlds, .case-section, .case-brief').forEach(group => {
-    [...group.querySelectorAll('[data-reveal]')].forEach((item, index) => {
-      item.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 85}ms`);
-    });
-  });
-  const reveal = element => element.classList.add('is-revealed');
-  // Native scrolling and normal links keep every section reachable.
-  const revealTarget = hash => {
-    if (!hash || hash === '#') return;
-    let target;
-    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
-    if (!target) return;
-    if (target.matches('[data-reveal]')) reveal(target);
-    target.querySelectorAll('[data-reveal]').forEach(reveal);
-    const parent = target.closest('[data-reveal]');
-    if (parent) reveal(parent);
+  // Measure layout positions, not transformed rectangles: scrolling is the timeline.
+  const layoutTop = element => {
+    let top = 0;
+    for (let node = element; node; node = node.offsetParent) top += node.offsetTop;
+    return top;
   };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        reveal(entry.target);
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-    items.forEach(item => {
-      const bounds = item.getBoundingClientRect();
-      if (bounds.top < innerHeight * .85 && bounds.bottom > 0) reveal(item);
-      observer.observe(item);
-    });
-    document.body.classList.add('flow-ready');
-    revealTarget(location.hash);
-  }
-  document.addEventListener('click', event => {
-    const link = event.target.closest('a[href]');
-    if (!link) return;
-    const url = new URL(link.href, location.href);
-    if (url.origin === location.origin && url.pathname === location.pathname) revealTarget(url.hash);
-  });
-  window.addEventListener('hashchange', () => revealTarget(location.hash));
-  document.addEventListener('focusin', event => {
-    let parent = event.target.closest('[data-reveal]');
-    while (parent) { reveal(parent); parent = parent.parentElement.closest('[data-reveal]'); }
-  });
+  document.body.classList.add('flow-ready', 'scroll-reveal-ready');
+  document.addEventListener('focusin', () => update());
+  document.addEventListener('focusout', () => update());
   const title = document.querySelector('.landing-title');
   const hero = document.querySelector('.hero');
   const covers = [...document.querySelectorAll('.project-cover')];
@@ -61,6 +25,16 @@
   let scheduled = false;
   const paint = () => {
     scheduled = false;
+    const viewport = innerHeight;
+    const positions = items.map(layoutTop);
+    items.forEach((item, index) => {
+      const top = positions[index] - scrollY;
+      const raw = Math.max(0, Math.min(1, (viewport * .96 - top) / (viewport * .32)));
+      const progress = reducedMotion.matches || item.contains(document.activeElement) ? 1 : raw * raw * (3 - 2 * raw);
+      item.style.setProperty('--scroll-reveal', String(progress));
+      item.style.setProperty('--scroll-rise', `${(1 - progress) * 36}px`);
+      item.classList.toggle('is-revealed', progress >= .999);
+    });
     if (hero && title) {
       const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / hero.offsetHeight));
       title.style.setProperty('--landing-shift', reducedMotion.matches ? '0px' : `${progress * 60}px`);
@@ -87,5 +61,8 @@
   window.addEventListener('scroll', update, { passive: true });
   window.addEventListener('resize', update, { passive: true });
   reducedMotion.addEventListener('change', update);
+  window.addEventListener('load', update);
+  window.addEventListener('hashchange', update);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(document.querySelector('main'));
   update();
 })();

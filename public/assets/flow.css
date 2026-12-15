@@ -32,3 +32,13 @@
  .landing-title{transition:opacity .18s linear,transform .25s ease-out}
  @media(max-width:650px){.flow-ready [data-reveal]{transform:translate3d(0,28px,0)}}
 }
+
+/* Scroll is the only reveal clock. No duration, delay, or entrance keyframes. */
+body.scroll-reveal-ready [data-reveal],body.scroll-reveal-ready [data-reveal].is-revealed{opacity:var(--scroll-reveal,1);transform:translate3d(0,var(--scroll-rise,0px),0);transition:none!important;animation:none!important}
+body.scroll-reveal-ready .project .project-copy,body.scroll-reveal-ready .project.is-revealed .project-copy{animation:none!important}
+body.scroll-reveal-ready .world-map .island-scene,body.scroll-reveal-ready .world-map.is-revealed .island-scene{opacity:1;transform:none;transition:none}
+body.scroll-reveal-ready .landing-title{transition:none}
+body.scroll-reveal-ready .case-section>.eyebrow:before{transform:none!important;transition:none}
+body.scroll-reveal-ready [data-reveal]:focus-within{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){body.scroll-reveal-ready [data-reveal]{opacity:1!important;transform:none!important}}
+@media print{body.scroll-reveal-ready [data-reveal]{opacity:1!important;transform:none!important}}
