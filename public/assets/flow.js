@@ -2,6 +2,12 @@
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...document.querySelectorAll('[data-reveal]')];
+  // Sequence related content instead of revealing a whole chapter at once.
+  document.querySelectorAll('.hello-content, .worlds, .case-section, .case-brief').forEach(group => {
+    [...group.querySelectorAll('[data-reveal]')].forEach((item, index) => {
+      item.style.setProperty('--reveal-delay', `${Math.min(index, 3) * 85}ms`);
+    });
+  });
   const reveal = element => element.classList.add('is-revealed');
   // Native scrolling and normal links keep every section reachable.
   const revealTarget = hash => {
@@ -21,10 +27,10 @@
         reveal(entry.target);
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0, rootMargin: '0px 0px -45px 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
     items.forEach(item => {
       const bounds = item.getBoundingClientRect();
-      if (bounds.top < innerHeight && bounds.bottom > 0) reveal(item);
+      if (bounds.top < innerHeight * .85 && bounds.bottom > 0) reveal(item);
       observer.observe(item);
     });
     document.body.classList.add('flow-ready');
